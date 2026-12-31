@@ -1,0 +1,283 @@
+<resources>
+    <string name="app_name">الهاتف</string>
+    <string name="app_name_en_subtitle">One UI Phone · ASL Design</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_recents">الأخيرة</string>
+    <string name="nav_contacts">جهات الاتصال</string>
+    <string name="nav_dialpad">لوحة المفاتيح</string>
+    <string name="nav_favorites">المفضلة</string>
+    <string name="nav_settings">الإعدادات</string>
+
+    <!-- Common actions -->
+    <string name="action_call">اتصال</string>
+    <string name="action_message">رسالة</string>
+    <string name="action_video_call">فيديو</string>
+    <string name="action_edit">تعديل</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_apply">تطبيق</string>
+    <string name="action_preview">معاينة</string>
+    <string name="action_done">تم</string>
+    <string name="action_back">رجوع</string>
+    <string name="action_search">بحث</string>
+    <string name="action_clear">مسح</string>
+    <string name="action_clear_all">مسح الكل</string>
+    <string name="action_copy">نسخ</string>
+    <string name="action_paste">لصق</string>
+    <string name="action_add_contact">إضافة جهة اتصال</string>
+    <string name="action_grant_permission">منح الإذن</string>
+    <string name="action_skip">تخطي</string>
+    <string name="action_continue">متابعة</string>
+    <string name="action_start">ابدأ الآن</string>
+    <string name="action_select_all">تحديد الكل</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_restore_default">استعادة الافتراضي</string>
+    <string name="action_remove_background">إزالة الخلفية</string>
+    <string name="action_retry">إعادة المحاولة</string>
+    <string name="action_open_settings">فتح الإعدادات</string>
+    <string name="action_more">المزيد</string>
+    <string name="action_details">التفاصيل</string>
+    <string name="action_favorite_add">إضافة إلى المفضلة</string>
+    <string name="action_favorite_remove">إزالة من المفضلة</string>
+    <string name="action_copied">تم نسخ الرقم</string>
+    <string name="action_saved">تم الحفظ بنجاح</string>
+    <string name="action_deleted">تم الحذف</string>
+    <string name="action_applied">تم تطبيق الخلفية</string>
+
+    <!-- Onboarding & Permissions -->
+    <string name="onboarding_title_1">تجربة اتصال أنيقة</string>
+    <string name="onboarding_desc_1">واجهة هاتف مصممة بدقة مستوحاة من أسلوب One UI الحديث مع دعم كامل للغة العربية والوضع الداكن.</string>
+    <string name="onboarding_title_2">خلفيات مكالمات متحركة</string>
+    <string name="onboarding_desc_2">اختر من بين 16 خلفية متحركة مدمجة تعمل دون إنترنت، وخصص خلفية فريدة لكل جهة اتصال.</string>
+    <string name="onboarding_title_3">خصوصية وأمان كامل</string>
+    <string name="onboarding_desc_3">تبقى جميع جهات الاتصال وسجل اتصالات التطبيق وتفضيلات الخلفيات محفوظة محلياً على جهازك فقط.</string>
+    <string name="onboarding_dialer_card_title">وضع الهاتف المتوافق مع Google Play</string>
+    <string name="onboarding_dialer_card_desc">يستخدم هذا الإصدار اتصال النظام الآمن (ACTION_DIAL) وتطبيق الرسائل الافتراضي دون طلب أذونات سجل المكالمات أو الرسائل أو التسجيل كتطبيق هاتف افتراضي.</string>
+    <string name="permission_contacts_title">الوصول إلى جهات الاتصال</string>
+    <string name="permission_contacts_desc">لإظهار أسماء وصور جهات الاتصال وإدارتها وتعيين خلفيات مخصصة لكل جهة اتصال.</string>
+    <string name="permission_phone_state_title">معلومات شرائح الاتصال</string>
+    <string name="permission_phone_state_desc">لاكتشاف شرائح SIM المتوفرة وعرض اختيار الشريحة المفضلة عند الاتصال.</string>
+    <string name="permission_notifications_title">الإشعارات</string>
+    <string name="permission_notifications_desc">لعرض تنبيهات التطبيق وتذكيرات المعاينة عند الحاجة.</string>
+    <string name="permission_granted">ممنوح</string>
+    <string name="permission_denied_notice">لم يتم منح الإذن. تظل الميزات الأخرى متاحة بالكامل.</string>
+    <string name="permission_contacts_required">امنح إذن جهات الاتصال لعرض وتعديل جهات اتصالك المحفوظة على الجهاز.</string>
+    <string name="default_dialer_title">حالة تطبيق الهاتف الافتراضي</string>
+    <string name="default_dialer_status_not_default">وضع المتصل المتوافق (غير افتراضي)</string>
+    <string name="default_dialer_status_desc">للالتزام بسياسات برنامج Google Play Creator، يفتح هذا التطبيق واجهة الاتصال الرسمية عند إجراء المكالمات ويحتفظ بسجل المكالمات الصادرة من التطبيق محلياً فقط.</string>
+    <string name="default_dialer_check_role">التحقق من حالة الدور</string>
+    <string name="default_dialer_role_unavailable">التبديل إلى تطبيق الهاتف الافتراضي معطّل في وضع التوافق الحالي. جميع عمليات الاتصال عبر لوحة المفاتيح وجهات الاتصال تعمل عبر النظام الرسمي.</string>
+
+    <!-- Recents -->
+    <string name="recents_title">الأخيرة</string>
+    <string name="recents_subtitle_local">سجل مكالمات التطبيق المحلي</string>
+    <string name="recents_search_hint">ابحث في السجل أو الأرقام…</string>
+    <string name="recents_filter_all">الكل</string>
+    <string name="recents_filter_outgoing">الصادرة</string>
+    <string name="recents_filter_incoming">الواردة</string>
+    <string name="recents_filter_missed">الفائتة</string>
+    <string name="recents_filter_rejected">المرفوضة</string>
+    <string name="recents_sort_newest">الأحدث أولاً</string>
+    <string name="recents_sort_oldest">الأقدم أولاً</string>
+    <string name="recents_sort_name">حسب الاسم</string>
+    <string name="recents_empty_title">لا توجد مكالمات مسجلة بعد</string>
+    <string name="recents_empty_desc">عند بدء أي اتصال من لوحة المفاتيح أو جهات الاتصال سيظهر هنا مباشرة في السجل المحلي.</string>
+    <string name="recents_clear_confirm_title">مسح سجل المكالمات؟</string>
+    <string name="recents_clear_confirm_desc">سيتم حذف جميع المكالمات المحفوظة في سجل التطبيق المحلي بشكل نهائي.</string>
+    <string name="recents_selected_count">%1$d محدد</string>
+    <string name="recents_type_outgoing">صادرة</string>
+    <string name="recents_type_incoming">واردة</string>
+    <string name="recents_type_missed">فائتة</string>
+    <string name="recents_type_rejected">مرفوضة</string>
+    <string name="recents_unknown_caller">رقم غير معروف</string>
+    <string name="recents_duration_seconds">%1$d ث</string>
+    <string name="recents_duration_minutes">%1$d د %2$d ث</string>
+    <string name="recents_today">اليوم</string>
+    <string name="recents_yesterday">أمس</string>
+    <string name="recents_sim_label">شريحة %1$d</string>
+    <string name="recents_open_dialer_note">سجل محلي للمكالمات التي أُجريت من التطبيق</string>
+    <string name="recents_preview_incoming">معاينة مكالمة واردة</string>
+
+    <!-- Contacts -->
+    <string name="contacts_title">جهات الاتصال</string>
+    <string name="contacts_search_hint">ابحث بالاسم أو الرقم أو البريد…</string>
+    <string name="contacts_count">%1$d جهة اتصال</string>
+    <string name="contacts_empty_title">لا توجد جهات اتصال</string>
+    <string name="contacts_empty_desc">أضف جهة اتصال جديدة أو امنح إذن قراءة جهات الاتصال لعرض قائمتك.</string>
+    <string name="contacts_no_results">لا توجد نتائج مطابقة للبحث</string>
+    <string name="contact_details_title">تفاصيل جهة الاتصال</string>
+    <string name="contact_phone_numbers">أرقام الهاتف</string>
+    <string name="contact_emails">البريد الإلكتروني</string>
+    <string name="contact_background_section">خلفية المكالمات المخصصة</string>
+    <string name="contact_background_assigned">الخلفية الحالية: %1$s</string>
+    <string name="contact_background_default_used">تستخدم الخلفية الافتراضية (%1$s)</string>
+    <string name="contact_background_change">تغيير الخلفية</string>
+    <string name="contact_add_title">إضافة جهة اتصال</string>
+    <string name="contact_edit_title">تعديل جهة الاتصال</string>
+    <string name="contact_field_name">الاسم الكامل</string>
+    <string name="contact_field_phone">رقم الهاتف</string>
+    <string name="contact_field_phone_extra">رقم إضافي (اختياري)</string>
+    <string name="contact_field_email">البريد الإلكتروني (اختياري)</string>
+    <string name="contact_field_group">المجموعة (اختياري)</string>
+    <string name="contact_group_all">الكل</string>
+    <string name="contact_group_family">العائلة</string>
+    <string name="contact_group_work">العمل</string>
+    <string name="contact_group_friends">الأصدقاء</string>
+    <string name="contact_group_vip">مهمون</string>
+    <string name="contact_validation_name">يرجى إدخال اسم جهة الاتصال</string>
+    <string name="contact_validation_phone">يرجى إدخال رقم هاتف صالح</string>
+    <string name="contact_delete_confirm_title">حذف جهة الاتصال؟</string>
+    <string name="contact_delete_confirm_desc">هل أنت متأكد من حذف %1$s من جهات الاتصال؟</string>
+    <string name="contact_phone_mobile">جوال</string>
+    <string name="contact_phone_home">المنزل</string>
+    <string name="contact_phone_work">العمل</string>
+    <string name="contact_phone_other">أخرى</string>
+    <string name="contact_preview_call">معاينة شاشة الاتصال</string>
+    <string name="contact_saved_device">تم حفظ جهة الاتصال على الجهاز</string>
+    <string name="contact_save_error">تعذّر حفظ جهة الاتصال. تأكد من منح إذن التعديل.</string>
+
+    <!-- Dialpad -->
+    <string name="dialpad_title">لوحة المفاتيح</string>
+    <string name="dialpad_enter_number">أدخل الرقم</string>
+    <string name="dialpad_suggestions">اقتراحات جهات الاتصال</string>
+    <string name="dialpad_sim_select">الشريحة المختارة</string>
+    <string name="dialpad_sim_default">الشريحة الافتراضية</string>
+    <string name="dialpad_sim_ask">اسأل دائماً</string>
+    <string name="dialpad_invalid_number">يرجى إدخال رقم هاتف صالح أولاً</string>
+    <string name="dialpad_no_dialer_app">لا يوجد تطبيق هاتف متاح على هذا الجهاز</string>
+    <string name="dialpad_no_sms_app">لا يوجد تطبيق رسائل متاح على هذا الجهاز</string>
+    <string name="dialpad_paste_empty">الحافظة فارغة</string>
+    <string name="dialpad_call_button_desc">بدء الاتصال</string>
+    <string name="dialpad_backspace_desc">حذف رقم</string>
+
+    <!-- Favorites -->
+    <string name="favorites_title">المفضلة</string>
+    <string name="favorites_subtitle">وصول سريع لأهم جهات الاتصال</string>
+    <string name="favorites_empty_title">قائمة المفضلة فارغة</string>
+    <string name="favorites_empty_desc">أضف جهات اتصالك المهمة من تبويب جهات الاتصال أو عبر الزر أدناه للوصول السريع إليها.</string>
+    <string name="favorites_add_prompt">اختر جهة اتصال لإضافتها</string>
+    <string name="favorites_move_up">نقل للأعلى</string>
+    <string name="favorites_move_down">نقل للأسفل</string>
+
+    <!-- Call screens (Live Preview / Simulator clearly labeled) -->
+    <string name="call_preview_badge">وضع المعاينة التفاعلية</string>
+    <string name="call_state_incoming">مكالمة واردة</string>
+    <string name="call_state_dialing">جارٍ الاتصال…</string>
+    <string name="call_state_ringing">يرن الآن…</string>
+    <string name="call_state_connected">مكالمة نشطة</string>
+    <string name="call_state_ended">انتهت المكالمة</string>
+    <string name="call_answer">رد</string>
+    <string name="call_decline">رفض</string>
+    <string name="call_end">إنهاء</string>
+    <string name="call_quick_message">رسالة</string>
+    <string name="call_mute">كتم</string>
+    <string name="call_speaker">مكبر الصوت</string>
+    <string name="call_bluetooth">بلوتوث</string>
+    <string name="call_keypad">الأرقام</string>
+    <string name="call_hold">انتظار</string>
+    <string name="call_add">إضافة</string>
+    <string name="call_preview_mode_hint">معاينة كاملة لشاشة المكالمة بالخلفية المتحركة. لبدء اتصال حقيقي اضغط زر الاتصال عبر النظام.</string>
+    <string name="call_place_real_call">إجراء اتصال حقيقي</string>
+    <string name="call_on_hold">المكالمة قيد الانتظار</string>
+
+    <!-- Caller ID Backgrounds -->
+    <string name="backgrounds_title">خلفيات المكالمات</string>
+    <string name="backgrounds_subtitle">16 خلفية متحركة مدمجة تعمل دون إنترنت</string>
+    <string name="backgrounds_global_title">الخلفية الافتراضية العامة</string>
+    <string name="backgrounds_contact_title">خلفية %1$s</string>
+    <string name="backgrounds_unknown_title">خلفية الأرقام غير المعروفة</string>
+    <string name="backgrounds_current_default">افتراضي</string>
+    <string name="backgrounds_active">محددة</string>
+    <string name="backgrounds_animated_label">متحركة</string>
+    <string name="backgrounds_static_label">ثابتة</string>
+    <string name="backgrounds_animation_toggle">تشغيل الحركة في الخلفيات</string>
+    <string name="backgrounds_preview_mode_incoming">واردة</string>
+    <string name="backgrounds_preview_mode_outgoing">صادرة</string>
+    <string name="backgrounds_preview_mode_active">نشطة</string>
+    <string name="backgrounds_apply_global">تعيين كخلفية افتراضية</string>
+    <string name="backgrounds_apply_unknown">تعيين للأرقام غير المعروفة</string>
+    <string name="backgrounds_apply_contact">تعيين لجهة الاتصال</string>
+    <string name="backgrounds_assigned_count">%1$d جهات مخصصة</string>
+
+    <!-- 16 Background names -->
+    <string name="bg_aurora_borealis">الشفق القطبي</string>
+    <string name="bg_deep_galaxy">المجرة العميقة</string>
+    <string name="bg_blue_ocean">المحيط الأزرق</string>
+    <string name="bg_purple_dream">الحلم البنفسجي</string>
+    <string name="bg_dark_luxury">الأسود والذهبي الفاخر</string>
+    <string name="bg_neon_cyberpunk">نيون سايبربانك</string>
+    <string name="bg_abstract_blue_waves">أمواج زرقاء مجردة</string>
+    <string name="bg_soft_pink_motion">حركة وردية ناعمة</string>
+    <string name="bg_forest_nature">طبيعة الغابة</string>
+    <string name="bg_golden_sunset">غروب ذهبي</string>
+    <string name="bg_crystal_glass">الزجاج البلوري</string>
+    <string name="bg_cosmic_particles">جزيئات كونية</string>
+    <string name="bg_midnight_stars">نجوم منتصف الليل</string>
+    <string name="bg_liquid_gradient">تدرج سائل</string>
+    <string name="bg_elegant_minimal">بسيط أنيق</string>
+    <string name="bg_northern_lights">أضواء الشمال</string>
+
+    <!-- Background short descriptions -->
+    <string name="bg_desc_aurora_borealis">أشرطة ضوء زمردية وسماوية متموجة</string>
+    <string name="bg_desc_deep_galaxy">سديم حلزوني عميق ونجوم متلألئة</string>
+    <string name="bg_desc_blue_ocean">تيارات محيطية هادئة وانعكاسات مضيئة</string>
+    <string name="bg_desc_purple_dream">هالات بنفسجية ناعمة تتحرك بانسيابية</string>
+    <string name="bg_desc_dark_luxury">أشعة ذهبية فاخرة على خلفية سوداء</string>
+    <string name="bg_desc_neon_cyberpunk">شبكة مستقبلية مضيئة بألوان النيون</string>
+    <string name="bg_desc_abstract_blue_waves">موجات هندسية ناعمة بدرجات الأزرق</string>
+    <string name="bg_desc_soft_pink_motion">دوائر بوكيه وردية ومشمشية حالمة</string>
+    <string name="bg_desc_forest_nature">أشعة شمس متسللة بين أوراق الغابة</string>
+    <string name="bg_desc_golden_sunset">توهج شفق دافئ بلون العنبر والنحاس</string>
+    <string name="bg_desc_crystal_glass">مواشير زجاجية عاكسة للضوء النقي</string>
+    <string name="bg_desc_cosmic_particles">غبار نجمي سابح في الفضاء الواسع</string>
+    <string name="bg_desc_midnight_stars">شهب متساقطة في سماء ليلية صافية</string>
+    <string name="bg_desc_liquid_gradient">تدرجات سائلة متدفقة بنعومة فائقة</string>
+    <string name="bg_desc_elegant_minimal">حلقات ضوئية هادئة بأسلوب One UI</string>
+    <string name="bg_desc_northern_lights">ستائر ضوئية قطبية ساحرة ومتدرجة</string>
+
+    <!-- Settings -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_section_general">عام</string>
+    <string name="settings_section_appearance">المظهر والتخصيص</string>
+    <string name="settings_section_calling">الاتصال والشرائح</string>
+    <string name="settings_section_data">الخصوصية والتخزين</string>
+    <string name="settings_section_about">حول التطبيق</string>
+
+    <string name="settings_theme">الوضع والمظهر</string>
+    <string name="settings_theme_system">تلقائي (النظام)</string>
+    <string name="settings_theme_light">فاتح</string>
+    <string name="settings_theme_dark">داكن</string>
+    <string name="settings_language">اللغة</string>
+    <string name="settings_language_ar">العربية (RTL)</string>
+    <string name="settings_language_en">English (LTR)</string>
+    <string name="settings_backgrounds">خلفيات المكالمات المتحركة</string>
+    <string name="settings_backgrounds_sub">16 خلفية مدمجة · تخصيص حسب جهة الاتصال</string>
+    <string name="settings_unknown_background">خلفية الأرقام غير المعروفة</string>
+    <string name="settings_animation">تفعيل الحركات والخلفيات المتحركة</string>
+    <string name="settings_animation_sub">إيقافها يوفّر البطارية ويعرض الخلفية بشكل ثابت</string>
+    <string name="settings_haptics">الاهتزاز اللمسي</string>
+    <string name="settings_haptics_sub">استجابة اهتزاز خفيفة في لوحة المفاتيح والأزرار</string>
+    <string name="settings_dialpad_sound">نغمات الضغط (أيقونة تأكيد بصرية)</string>
+    <string name="settings_dialpad_tones">إبراز الأرقام أثناء الكتابة السريعة</string>
+    <string name="settings_sim_prefs">تفضيلات الشريحة (SIM)</string>
+    <string name="settings_sim_detected">تم اكتشاف %1$d شريحة</string>
+    <string name="settings_sim_none">لم يتم اكتشاف شرائح أو يلزم منح إذن حالة الهاتف</string>
+    <string name="settings_default_dialer">حالة الهاتف الافتراضي والتوافق</string>
+    <string name="settings_privacy">الخصوصية والأذونات</string>
+    <string name="settings_privacy_desc">لا يجمع هذا التطبيق أي بيانات أو يرفعها لخوادم خارجية. جميع جهات الاتصال والخلفيات وسجل مكالمات التطبيق محفوظة محلياً فقط.</string>
+    <string name="settings_storage">التخزين المحلي</string>
+    <string name="settings_storage_summary">%1$d سجل مكالمة · %2$d خلفية مخصصة · %3$d مفضلة</string>
+    <string name="settings_reset_backgrounds">إعادة ضبط خلفيات جهات الاتصال</string>
+    <string name="settings_reset_confirm">هل تريد استعادة الخلفية الافتراضية لجميع جهات الاتصال؟</string>
+    <string name="settings_notifications">إشعارات التطبيق</string>
+    <string name="settings_notifications_sub">التحكم بإذن الإشعارات على Android 14+</string>
+    <string name="settings_about">حول الهاتف — ASL Design</string>
+    <string name="settings_about_version">الإصدار %1$s</string>
+    <string name="settings_about_desc">تطبيق هاتف واتصال أصيل بنظام Android مصمم بأسلوب One UI مع واجهة عربية متكاملة و16 خلفية مكالمات متحركة مدمجة دون اتصال بالإنترنت.</string>
+    <string name="settings_preview_incoming">معاينة المكالمة الواردة</string>
+    <string name="settings_preview_outgoing">معاينة المكالمة الصادرة</string>
+    <string name="settings_preview_active">معاينة المكالمة النشطة</string>
+    <string name="settings_onboarding_reopen">عرض جولة الترحيب والإعداد</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="oneui_blue">#FF4169E1</color>
+    <color name="oneui_navy">#FF092857</color>
+    <color name="oneui_bg_light">#FFFFFFFF</color>
+    <color name="oneui_bg_dark">#FF101114</color>
+</resources>

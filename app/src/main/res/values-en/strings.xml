@@ -1,0 +1,283 @@
+<resources>
+    <string name="app_name">One UI Phone</string>
+    <string name="app_name_en_subtitle">One UI Phone · ASL Design</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_recents">Recents</string>
+    <string name="nav_contacts">Contacts</string>
+    <string name="nav_dialpad">Keypad</string>
+    <string name="nav_favorites">Favorites</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Common actions -->
+    <string name="action_call">Call</string>
+    <string name="action_message">Message</string>
+    <string name="action_video_call">Video</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <string name="action_apply">Apply</string>
+    <string name="action_preview">Preview</string>
+    <string name="action_done">Done</string>
+    <string name="action_back">Back</string>
+    <string name="action_search">Search</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_clear_all">Clear all</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_paste">Paste</string>
+    <string name="action_add_contact">Add contact</string>
+    <string name="action_grant_permission">Grant permission</string>
+    <string name="action_skip">Skip</string>
+    <string name="action_continue">Continue</string>
+    <string name="action_start">Get started</string>
+    <string name="action_select_all">Select all</string>
+    <string name="action_close">Close</string>
+    <string name="action_restore_default">Restore default</string>
+    <string name="action_remove_background">Remove background</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_open_settings">Open settings</string>
+    <string name="action_more">More</string>
+    <string name="action_details">Details</string>
+    <string name="action_favorite_add">Add to favorites</string>
+    <string name="action_favorite_remove">Remove from favorites</string>
+    <string name="action_copied">Number copied</string>
+    <string name="action_saved">Saved successfully</string>
+    <string name="action_deleted">Deleted</string>
+    <string name="action_applied">Background applied</string>
+
+    <!-- Onboarding & Permissions -->
+    <string name="onboarding_title_1">Refined Calling Experience</string>
+    <string name="onboarding_desc_1">A carefully crafted phone interface inspired by modern One UI with native Arabic RTL and dark mode.</string>
+    <string name="onboarding_title_2">Animated Caller Backgrounds</string>
+    <string name="onboarding_desc_2">Choose from 16 built-in offline animated themes and assign a unique look to each contact.</string>
+    <string name="onboarding_title_3">Complete On-Device Privacy</string>
+    <string name="onboarding_desc_3">Contacts, in-app call history, and custom backgrounds stay stored strictly on your device.</string>
+    <string name="onboarding_dialer_card_title">Google Play Compliant Mode</string>
+    <string name="onboarding_dialer_card_desc">This build uses standard system intents (ACTION_DIAL and smsto:) without requesting Call Log, SMS, or default dialer handler permissions.</string>
+    <string name="permission_contacts_title">Contacts Access</string>
+    <string name="permission_contacts_desc">Display, manage, and assign custom animated backgrounds to your contacts.</string>
+    <string name="permission_phone_state_title">SIM Card Information</string>
+    <string name="permission_phone_state_desc">Detect available SIM cards and show your preferred SIM before dialing.</string>
+    <string name="permission_notifications_title">Notifications</string>
+    <string name="permission_notifications_desc">Display app notifications and preview alerts when requested.</string>
+    <string name="permission_granted">Granted</string>
+    <string name="permission_denied_notice">Permission denied. Other features remain fully available.</string>
+    <string name="permission_contacts_required">Grant contacts permission to browse and edit your device contacts.</string>
+    <string name="default_dialer_title">Default Phone Status</string>
+    <string name="default_dialer_status_not_default">Compliant Dialer Mode (Not Default)</string>
+    <string name="default_dialer_status_desc">To comply with Google Play Creator Program rules, this app hands calls off to the system dialer and keeps an in-app history of calls placed from this app locally.</string>
+    <string name="default_dialer_check_role">Check role status</string>
+    <string name="default_dialer_role_unavailable">Default dialer role switching is disabled in compliant mode. Dialing from the keypad and contacts works via the system dialer.</string>
+
+    <!-- Recents -->
+    <string name="recents_title">Recents</string>
+    <string name="recents_subtitle_local">Local in-app call log</string>
+    <string name="recents_search_hint">Search history or numbers…</string>
+    <string name="recents_filter_all">All</string>
+    <string name="recents_filter_outgoing">Outgoing</string>
+    <string name="recents_filter_incoming">Incoming</string>
+    <string name="recents_filter_missed">Missed</string>
+    <string name="recents_filter_rejected">Rejected</string>
+    <string name="recents_sort_newest">Newest first</string>
+    <string name="recents_sort_oldest">Oldest first</string>
+    <string name="recents_sort_name">By name</string>
+    <string name="recents_empty_title">No calls logged yet</string>
+    <string name="recents_empty_desc">Calls started from the keypad or contacts will appear right here in your local history.</string>
+    <string name="recents_clear_confirm_title">Clear call history?</string>
+    <string name="recents_clear_confirm_desc">All entries stored in the local in-app call log will be permanently removed.</string>
+    <string name="recents_selected_count">%1$d selected</string>
+    <string name="recents_type_outgoing">Outgoing</string>
+    <string name="recents_type_incoming">Incoming</string>
+    <string name="recents_type_missed">Missed</string>
+    <string name="recents_type_rejected">Rejected</string>
+    <string name="recents_unknown_caller">Unknown number</string>
+    <string name="recents_duration_seconds">%1$ds</string>
+    <string name="recents_duration_minutes">%1$dm %2$ds</string>
+    <string name="recents_today">Today</string>
+    <string name="recents_yesterday">Yesterday</string>
+    <string name="recents_sim_label">SIM %1$d</string>
+    <string name="recents_open_dialer_note">Local log of calls initiated in this app</string>
+    <string name="recents_preview_incoming">Preview incoming call</string>
+
+    <!-- Contacts -->
+    <string name="contacts_title">Contacts</string>
+    <string name="contacts_search_hint">Search name, number, or email…</string>
+    <string name="contacts_count">%1$d contacts</string>
+    <string name="contacts_empty_title">No contacts found</string>
+    <string name="contacts_empty_desc">Add a new contact or grant contacts permission to view your list.</string>
+    <string name="contacts_no_results">No matching contacts found</string>
+    <string name="contact_details_title">Contact details</string>
+    <string name="contact_phone_numbers">Phone numbers</string>
+    <string name="contact_emails">Email addresses</string>
+    <string name="contact_background_section">Caller ID background</string>
+    <string name="contact_background_assigned">Assigned: %1$s</string>
+    <string name="contact_background_default_used">Using default (%1$s)</string>
+    <string name="contact_background_change">Change background</string>
+    <string name="contact_add_title">Add contact</string>
+    <string name="contact_edit_title">Edit contact</string>
+    <string name="contact_field_name">Full name</string>
+    <string name="contact_field_phone">Phone number</string>
+    <string name="contact_field_phone_extra">Additional number (optional)</string>
+    <string name="contact_field_email">Email address (optional)</string>
+    <string name="contact_field_group">Group (optional)</string>
+    <string name="contact_group_all">All</string>
+    <string name="contact_group_family">Family</string>
+    <string name="contact_group_work">Work</string>
+    <string name="contact_group_friends">Friends</string>
+    <string name="contact_group_vip">VIP</string>
+    <string name="contact_validation_name">Please enter a contact name</string>
+    <string name="contact_validation_phone">Please enter a valid phone number</string>
+    <string name="contact_delete_confirm_title">Delete contact?</string>
+    <string name="contact_delete_confirm_desc">Are you sure you want to delete %1$s from contacts?</string>
+    <string name="contact_phone_mobile">Mobile</string>
+    <string name="contact_phone_home">Home</string>
+    <string name="contact_phone_work">Work</string>
+    <string name="contact_phone_other">Other</string>
+    <string name="contact_preview_call">Preview call screen</string>
+    <string name="contact_saved_device">Contact saved to device</string>
+    <string name="contact_save_error">Could not save contact. Check contacts write permission.</string>
+
+    <!-- Dialpad -->
+    <string name="dialpad_title">Keypad</string>
+    <string name="dialpad_enter_number">Enter number</string>
+    <string name="dialpad_suggestions">Contact suggestions</string>
+    <string name="dialpad_sim_select">Selected SIM</string>
+    <string name="dialpad_sim_default">Default SIM</string>
+    <string name="dialpad_sim_ask">Ask always</string>
+    <string name="dialpad_invalid_number">Please enter a valid phone number first</string>
+    <string name="dialpad_no_dialer_app">No phone app available on this device</string>
+    <string name="dialpad_no_sms_app">No messaging app available on this device</string>
+    <string name="dialpad_paste_empty">Clipboard is empty</string>
+    <string name="dialpad_call_button_desc">Place call</string>
+    <string name="dialpad_backspace_desc">Delete digit</string>
+
+    <!-- Favorites -->
+    <string name="favorites_title">Favorites</string>
+    <string name="favorites_subtitle">Quick access to key people</string>
+    <string name="favorites_empty_title">No favorites yet</string>
+    <string name="favorites_empty_desc">Star important contacts from the Contacts tab or tap the button below to pin them here.</string>
+    <string name="favorites_add_prompt">Select a contact to add</string>
+    <string name="favorites_move_up">Move up</string>
+    <string name="favorites_move_down">Move down</string>
+
+    <!-- Call screens -->
+    <string name="call_preview_badge">Interactive Preview Mode</string>
+    <string name="call_state_incoming">Incoming call</string>
+    <string name="call_state_dialing">Dialing…</string>
+    <string name="call_state_ringing">Ringing…</string>
+    <string name="call_state_connected">Active call</string>
+    <string name="call_state_ended">Call ended</string>
+    <string name="call_answer">Answer</string>
+    <string name="call_decline">Decline</string>
+    <string name="call_end">End</string>
+    <string name="call_quick_message">Message</string>
+    <string name="call_mute">Mute</string>
+    <string name="call_speaker">Speaker</string>
+    <string name="call_bluetooth">Bluetooth</string>
+    <string name="call_keypad">Keypad</string>
+    <string name="call_hold">Hold</string>
+    <string name="call_add">Add</string>
+    <string name="call_preview_mode_hint">Full preview of the animated caller ID screen. Tap below to place a real call via the system dialer.</string>
+    <string name="call_place_real_call">Place real call</string>
+    <string name="call_on_hold">Call on hold</string>
+
+    <!-- Caller ID Backgrounds -->
+    <string name="backgrounds_title">Call Backgrounds</string>
+    <string name="backgrounds_subtitle">16 offline built-in animated themes</string>
+    <string name="backgrounds_global_title">Global default background</string>
+    <string name="backgrounds_contact_title">%1$s\'s background</string>
+    <string name="backgrounds_unknown_title">Unknown callers background</string>
+    <string name="backgrounds_current_default">Default</string>
+    <string name="backgrounds_active">Selected</string>
+    <string name="backgrounds_animated_label">Animated</string>
+    <string name="backgrounds_static_label">Static</string>
+    <string name="backgrounds_animation_toggle">Enable animated backgrounds</string>
+    <string name="backgrounds_preview_mode_incoming">Incoming</string>
+    <string name="backgrounds_preview_mode_outgoing">Outgoing</string>
+    <string name="backgrounds_preview_mode_active">Active</string>
+    <string name="backgrounds_apply_global">Set as global default</string>
+    <string name="backgrounds_apply_unknown">Set for unknown numbers</string>
+    <string name="backgrounds_apply_contact">Assign to contact</string>
+    <string name="backgrounds_assigned_count">%1$d customized</string>
+
+    <!-- 16 Background names -->
+    <string name="bg_aurora_borealis">Aurora Borealis</string>
+    <string name="bg_deep_galaxy">Deep Galaxy</string>
+    <string name="bg_blue_ocean">Blue Ocean</string>
+    <string name="bg_purple_dream">Purple Dream</string>
+    <string name="bg_dark_luxury">Dark Luxury Gold</string>
+    <string name="bg_neon_cyberpunk">Neon Cyberpunk</string>
+    <string name="bg_abstract_blue_waves">Abstract Blue Waves</string>
+    <string name="bg_soft_pink_motion">Soft Pink Motion</string>
+    <string name="bg_forest_nature">Forest Nature</string>
+    <string name="bg_golden_sunset">Golden Sunset</string>
+    <string name="bg_crystal_glass">Crystal Glass</string>
+    <string name="bg_cosmic_particles">Cosmic Particles</string>
+    <string name="bg_midnight_stars">Midnight Stars</string>
+    <string name="bg_liquid_gradient">Liquid Gradient</string>
+    <string name="bg_elegant_minimal">Elegant Minimal</string>
+    <string name="bg_northern_lights">Northern Lights</string>
+
+    <!-- Background short descriptions -->
+    <string name="bg_desc_aurora_borealis">Flowing emerald and cyan light ribbons</string>
+    <string name="bg_desc_deep_galaxy">Spiral cosmic nebula with twinkling stars</string>
+    <string name="bg_desc_blue_ocean">Calm deep ocean currents and shimmer</string>
+    <string name="bg_desc_purple_dream">Drifting violet and lilac atmospheric orbs</string>
+    <string name="bg_desc_dark_luxury">Luminous gold light beams on obsidian</string>
+    <string name="bg_desc_neon_cyberpunk">Perspective synth grid and neon glow</string>
+    <string name="bg_desc_abstract_blue_waves">Layered royal blue sine waves</string>
+    <string name="bg_desc_soft_pink_motion">Warm rose and peach bokeh spheres</string>
+    <string name="bg_desc_forest_nature">Sunbeams drifting through forest mist</string>
+    <string name="bg_desc_golden_sunset">Amber and copper horizon radiance</string>
+    <string name="bg_desc_crystal_glass">Rotating frosted glass prism facets</string>
+    <string name="bg_desc_cosmic_particles">Floating luminous stardust field</string>
+    <string name="bg_desc_midnight_stars">Shooting stars over a deep night sky</string>
+    <string name="bg_desc_liquid_gradient">Smooth morphing liquid color gradients</string>
+    <string name="bg_desc_elegant_minimal">Breathing concentric One UI rings</string>
+    <string name="bg_desc_northern_lights">Shimmering polar light curtains</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_general">General</string>
+    <string name="settings_section_appearance">Appearance &amp; Style</string>
+    <string name="settings_section_calling">Calling &amp; SIM</string>
+    <string name="settings_section_data">Privacy &amp; Storage</string>
+    <string name="settings_section_about">About</string>
+
+    <string name="settings_theme">Theme mode</string>
+    <string name="settings_theme_system">System default</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_language_ar">العربية (RTL)</string>
+    <string name="settings_language_en">English (LTR)</string>
+    <string name="settings_backgrounds">Animated call backgrounds</string>
+    <string name="settings_backgrounds_sub">16 offline themes · Per-contact assignment</string>
+    <string name="settings_unknown_background">Unknown caller background</string>
+    <string name="settings_animation">Enable background animations</string>
+    <string name="settings_animation_sub">Turning off saves battery and shows static frames</string>
+    <string name="settings_haptics">Haptic feedback</string>
+    <string name="settings_haptics_sub">Subtle vibration on keypad and controls</string>
+    <string name="settings_dialpad_sound">Visual key feedback</string>
+    <string name="settings_dialpad_tones">Highlight digits during rapid dialing</string>
+    <string name="settings_sim_prefs">SIM preferences</string>
+    <string name="settings_sim_detected">%1$d SIM card(s) detected</string>
+    <string name="settings_sim_none">No SIMs detected or phone state permission needed</string>
+    <string name="settings_default_dialer">Default dialer status &amp; compliance</string>
+    <string name="settings_privacy">Privacy &amp; permissions</string>
+    <string name="settings_privacy_desc">This app never uploads or shares your data. Contacts, backgrounds, and the in-app call log stay locally on your device.</string>
+    <string name="settings_storage">Local storage</string>
+    <string name="settings_storage_summary">%1$d call log entries · %2$d custom backgrounds · %3$d favorites</string>
+    <string name="settings_reset_backgrounds">Reset contact backgrounds</string>
+    <string name="settings_reset_confirm">Restore the global default background for all contacts?</string>
+    <string name="settings_notifications">App notifications</string>
+    <string name="settings_notifications_sub">Manage notification permission on Android 14+</string>
+    <string name="settings_about">About One UI Phone — ASL Design</string>
+    <string name="settings_about_version">Version %1$s</string>
+    <string name="settings_about_desc">Native Android phone app inspired by One UI with complete Arabic support and 16 offline animated caller ID backgrounds.</string>
+    <string name="settings_preview_incoming">Preview incoming call</string>
+    <string name="settings_preview_outgoing">Preview outgoing call</string>
+    <string name="settings_preview_active">Preview active call</string>
+    <string name="settings_onboarding_reopen">Show welcome tour</string>
+</resources>

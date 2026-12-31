@@ -1,0 +1,6 @@
+{
+  "name": "الهاتف",
+  "description": "تطبيق هاتف واتصال بتصميم مستوحى من One UI مع دعم العربية وخلفيات مكالمات متحركة مخصصة لكل جهة اتصال",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
