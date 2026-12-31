@@ -8,6 +8,7 @@ import com.example.data.db.PhoneDatabase
 import com.example.data.device.DeviceContactsRepository
 import com.example.data.device.PhoneIntentHelper
 import com.example.data.device.SimManager
+import com.example.data.device.SystemCallLogRepository
 import com.example.data.model.CallerBackgroundCatalog
 import com.example.data.model.DeviceContact
 import com.example.data.model.SimInfo
@@ -21,6 +22,7 @@ class PhoneRepository(
     private val preferences: AppPreferences,
     val contactsRepository: DeviceContactsRepository,
     val simManager: SimManager,
+    val callLogRepository: SystemCallLogRepository? = null,
 ) {
     private val settingsDao = database.globalSettingsDao()
     private val bgDao = database.contactBackgroundDao()

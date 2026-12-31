@@ -280,4 +280,18 @@
     <string name="settings_preview_outgoing">Preview outgoing call</string>
     <string name="settings_preview_active">Preview active call</string>
     <string name="settings_onboarding_reopen">Show welcome tour</string>
+
+    <!-- Real Telecom & Default Dialer strings -->
+    <string name="call_swap">Swap</string>
+    <string name="notification_channel_incoming">Incoming calls</string>
+    <string name="notification_channel_incoming_desc">Full-screen alerts for incoming calls</string>
+    <string name="notification_channel_ongoing">Ongoing calls</string>
+    <string name="notification_channel_ongoing_desc">Active call status notification</string>
+    <string name="default_dialer_active">Set as default Phone app</string>
+    <string name="default_dialer_set_button">Set as default Phone app</string>
+    <string name="permission_calllog_title">Call Log &amp; Direct Calling</string>
+    <string name="permission_calllog_desc">Read device call history and place or answer real calls via Android Telecom.</string>
+    <string name="recents_subtitle_system">Device call history</string>
+    <string name="onboarding_real_dialer_title">Real Default Phone App</string>
+    <string name="onboarding_real_dialer_desc">Powered by Android Telecom, InCallService, and RoleManager so your custom animated backgrounds appear on real incoming and outgoing calls.</string>
 </resources>

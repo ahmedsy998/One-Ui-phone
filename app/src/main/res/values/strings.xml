@@ -280,4 +280,18 @@
     <string name="settings_preview_outgoing">معاينة المكالمة الصادرة</string>
     <string name="settings_preview_active">معاينة المكالمة النشطة</string>
     <string name="settings_onboarding_reopen">عرض جولة الترحيب والإعداد</string>
+
+    <!-- Real Telecom & Default Dialer strings -->
+    <string name="call_swap">تبديل</string>
+    <string name="notification_channel_incoming">المكالمات الواردة</string>
+    <string name="notification_channel_incoming_desc">تنبيهات المكالمات الواردة بملء الشاشة</string>
+    <string name="notification_channel_ongoing">المكالمات النشطة</string>
+    <string name="notification_channel_ongoing_desc">إشعار المكالمة الجارية</string>
+    <string name="default_dialer_active">مفعّل كتطبيق الهاتف الافتراضي</string>
+    <string name="default_dialer_set_button">تعيين كتطبيق الهاتف الافتراضي</string>
+    <string name="permission_calllog_title">سجل المكالمات والاتصال المباشر</string>
+    <string name="permission_calllog_desc">لقراءة سجل مكالمات الهاتف وإجراء المكالمات والرد عليها عبر نظام Android Telecom.</string>
+    <string name="recents_subtitle_system">سجل مكالمات الجهاز</string>
+    <string name="onboarding_real_dialer_title">تطبيق هاتف افتراضي حقيقي</string>
+    <string name="onboarding_real_dialer_desc">يدعم التطبيق نظام Android Telecom وInCallService وRoleManager لتعيينه كتطبيق الهاتف الافتراضي مع عرض خلفياتك المتحركة أثناء المكالمات الفعلية.</string>
 </resources>

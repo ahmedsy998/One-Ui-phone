@@ -18,10 +18,12 @@ import com.example.data.model.CallerBackgroundCatalog
 import com.example.data.model.DeviceContact
 import com.example.data.model.SimInfo
 import com.example.data.repository.PhoneRepository
+import com.example.telecom.DefaultDialerHelper
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -51,8 +53,18 @@ class MainViewModel(
     val favorites: StateFlow<List<FavoriteContactEntity>> = repository.favoritesFlow
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
-    val callRecords: StateFlow<List<LocalCallRecordEntity>> = repository.callRecordsFlow
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+    private val _systemCallRecords = MutableStateFlow<List<LocalCallRecordEntity>>(emptyList())
+
+    val callRecords: StateFlow<List<LocalCallRecordEntity>> = combine(
+        _systemCallRecords,
+        repository.callRecordsFlow,
+    ) { systemList, localList ->
+        if (systemList.isNotEmpty()) {
+            systemList
+        } else {
+            localList
+        }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
     private val _contacts = MutableStateFlow<List<DeviceContact>>(emptyList())
     val contacts: StateFlow<List<DeviceContact>> = _contacts.asStateFlow()
@@ -66,8 +78,14 @@ class MainViewModel(
     private val _hasWriteContactsPermission = MutableStateFlow(false)
     val hasWriteContactsPermission: StateFlow<Boolean> = _hasWriteContactsPermission.asStateFlow()
 
+    private val _hasCallLogPermission = MutableStateFlow(false)
+    val hasCallLogPermission: StateFlow<Boolean> = _hasCallLogPermission.asStateFlow()
+
     private val _hasPhoneStatePermission = MutableStateFlow(false)
     val hasPhoneStatePermission: StateFlow<Boolean> = _hasPhoneStatePermission.asStateFlow()
+
+    private val _isDefaultDialer = MutableStateFlow(false)
+    val isDefaultDialer: StateFlow<Boolean> = _isDefaultDialer.asStateFlow()
 
     private val _activeSims = MutableStateFlow<List<SimInfo>>(emptyList())
     val activeSims: StateFlow<List<SimInfo>> = _activeSims.asStateFlow()
@@ -108,16 +126,27 @@ class MainViewModel(
     }
 
     fun refreshPermissionsAndDeviceData() {
+        val context = getApplication<Application>()
         val canRead = repository.contactsRepository.hasReadPermission()
         val canWrite = repository.contactsRepository.hasWritePermission()
+        val canCallLog = repository.callLogRepository?.hasReadPermission() == true
         val canPhone = repository.simManager.hasPhoneStatePermission()
+
         _hasContactsPermission.value = canRead
         _hasWriteContactsPermission.value = canWrite
+        _hasCallLogPermission.value = canCallLog
         _hasPhoneStatePermission.value = canPhone
+        _isDefaultDialer.value = DefaultDialerHelper.isDefaultDialer(context)
+
         if (canRead) {
             reloadContacts()
         } else {
             _contacts.value = emptyList()
+        }
+        if (canCallLog) {
+            reloadSystemCallLog()
+        } else {
+            _systemCallRecords.value = emptyList()
         }
         _activeSims.value = if (canPhone) repository.loadActiveSims() else emptyList()
     }
@@ -127,6 +156,12 @@ class MainViewModel(
             _contactsLoading.value = true
             _contacts.value = repository.contactsRepository.loadContacts()
             _contactsLoading.value = false
+        }
+    }
+
+    fun reloadSystemCallLog() {
+        viewModelScope.launch {
+            _systemCallRecords.value = repository.callLogRepository?.loadSystemCallLog() ?: emptyList()
         }
     }
 
@@ -161,10 +196,11 @@ class MainViewModel(
 
     fun placeCall(context: Context, phoneNumber: String, contact: DeviceContact? = null): Boolean {
         val matched = contact ?: findContactByPhone(phoneNumber)
-        val launched = PhoneIntentHelper.launchSystemDialer(context, phoneNumber)
+        val simPref = _selectedSimSlot.value
+            ?: settings.value.defaultSimPreference.takeIf { it >= 0 }
+        val accountHandle = simPref?.let { repository.simManager.getPhoneAccountHandleForSlot(it) }
+        val launched = PhoneIntentHelper.placeRealCall(context, phoneNumber, accountHandle)
         if (launched) {
-            val simPref = _selectedSimSlot.value
-                ?: settings.value.defaultSimPreference.takeIf { it >= 0 }
             viewModelScope.launch {
                 repository.logCall(
                     phoneNumber = phoneNumber,
@@ -172,6 +208,9 @@ class MainViewModel(
                     callType = "OUTGOING",
                     simSlot = simPref,
                 )
+                if (_hasCallLogPermission.value) {
+                    reloadSystemCallLog()
+                }
             }
         }
         return launched
@@ -198,17 +237,36 @@ class MainViewModel(
     fun setRecentsSearch(query: String) { _recentsSearch.value = query }
     fun setContactsSearch(query: String) { _contactsSearch.value = query }
 
-    // History actions
+    // History actions (supports both real CallLog entries with negative IDs and local Room entries)
     fun deleteCallRecord(id: Long) {
-        viewModelScope.launch { repository.deleteCallRecord(id) }
+        viewModelScope.launch {
+            if (id < 0L) {
+                repository.callLogRepository?.deleteSystemCallLogEntry(-id)
+                reloadSystemCallLog()
+            } else {
+                repository.deleteCallRecord(id)
+            }
+        }
     }
 
     fun deleteCallRecords(ids: List<Long>) {
-        viewModelScope.launch { repository.deleteCallRecords(ids) }
+        viewModelScope.launch {
+            val sysIds = ids.filter { it < 0L }
+            val localIds = ids.filter { it >= 0L }
+            sysIds.forEach { repository.callLogRepository?.deleteSystemCallLogEntry(-it) }
+            if (localIds.isNotEmpty()) repository.deleteCallRecords(localIds)
+            if (sysIds.isNotEmpty()) reloadSystemCallLog()
+        }
     }
 
     fun clearCallHistory() {
-        viewModelScope.launch { repository.clearAllCallRecords() }
+        viewModelScope.launch {
+            if (_hasCallLogPermission.value) {
+                repository.callLogRepository?.clearSystemCallLog()
+                reloadSystemCallLog()
+            }
+            repository.clearAllCallRecords()
+        }
     }
 
     // Contact CRUD

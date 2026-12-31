@@ -1,14 +1,21 @@
 package com.example.data.device
 
+import android.Manifest
+import android.annotation.SuppressLint
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
+import android.os.Bundle
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
+import android.telecom.PhoneAccountHandle
+import android.telecom.TelecomManager
+import androidx.core.content.ContextCompat
 
 object PhoneIntentHelper {
 
@@ -48,8 +55,43 @@ object PhoneIntentHelper {
     }
 
     /**
-     * Zero-permission compliant dial intent (`ACTION_DIAL`) handing off to the system dialer.
+     * Places a real call directly via [TelecomManager.placeCall] when CALL_PHONE permission is granted
+     * (supporting Dual-SIM [PhoneAccountHandle]), otherwise falls back cleanly to [Intent.ACTION_DIAL].
      */
+    @SuppressLint("MissingPermission")
+    fun placeRealCall(
+        context: Context,
+        phoneNumber: String,
+        phoneAccountHandle: PhoneAccountHandle? = null,
+    ): Boolean {
+        val sanitized = phoneNumber.trim()
+        if (!isValidDialableNumber(sanitized)) return false
+        val uri = Uri.fromParts("tel", sanitized, null)
+        val hasCallPermission = ContextCompat.checkSelfPermission(
+            context,
+            Manifest.permission.CALL_PHONE,
+        ) == PackageManager.PERMISSION_GRANTED
+
+        if (hasCallPermission) {
+            val placed = runCatching {
+                val tm = context.getSystemService(Context.TELECOM_SERVICE) as? TelecomManager
+                if (tm != null) {
+                    val extras = Bundle().apply {
+                        if (phoneAccountHandle != null) {
+                            putParcelable(TelecomManager.EXTRA_PHONE_ACCOUNT_HANDLE, phoneAccountHandle)
+                        }
+                    }
+                    tm.placeCall(uri, extras)
+                    true
+                } else {
+                    false
+                }
+            }.getOrDefault(false)
+            if (placed) return true
+        }
+        return launchSystemDialer(context, sanitized)
+    }
+
     fun launchSystemDialer(context: Context, phoneNumber: String): Boolean {
         val sanitized = phoneNumber.trim()
         if (!isValidDialableNumber(sanitized)) return false

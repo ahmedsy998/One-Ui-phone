@@ -72,6 +72,8 @@ fun SettingsScreen(
     callRecordsCount: Int,
     customBackgroundsCount: Int,
     favoritesCount: Int,
+    isDefaultDialer: Boolean,
+    onRequestDefaultDialer: () -> Unit,
     onSetThemeMode: (String) -> Unit,
     onSetLanguage: (String) -> Unit,
     onSetAnimationEnabled: (Boolean) -> Unit,
@@ -251,9 +253,19 @@ fun SettingsScreen(
                             icon = Icons.Rounded.Security,
                             iconTint = CallGreen,
                             title = stringResource(R.string.settings_default_dialer),
-                            subtitle = stringResource(R.string.default_dialer_status_not_default),
+                            subtitle = if (isDefaultDialer) {
+                                stringResource(R.string.default_dialer_active)
+                            } else {
+                                stringResource(R.string.default_dialer_set_button)
+                            },
                             showDivider = true,
-                            onClick = { showDefaultDialerDialog = true },
+                            onClick = {
+                                if (!isDefaultDialer) {
+                                    onRequestDefaultDialer()
+                                } else {
+                                    showDefaultDialerDialog = true
+                                }
+                            },
                             trailing = {
                                 Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null, tint = ext.textSecondary)
                             },
@@ -485,7 +497,15 @@ fun SettingsScreen(
         AlertDialog(
             onDismissRequest = { showDefaultDialerDialog = false },
             title = { Text(stringResource(R.string.default_dialer_title)) },
-            text = { Text(stringResource(R.string.default_dialer_role_unavailable)) },
+            text = {
+                Text(
+                    if (isDefaultDialer) {
+                        stringResource(R.string.default_dialer_active)
+                    } else {
+                        stringResource(R.string.onboarding_real_dialer_desc)
+                    },
+                )
+            },
             confirmButton = {
                 TextButton(onClick = { showDefaultDialerDialog = false }) {
                     Text(stringResource(R.string.action_done))

@@ -126,7 +126,14 @@ fun OneUiPhoneRoot(
     val contacts by viewModel.contacts.collectAsStateWithLifecycle()
     val contactsLoading by viewModel.contactsLoading.collectAsStateWithLifecycle()
     val hasContactsPerm by viewModel.hasContactsPermission.collectAsStateWithLifecycle()
+    val hasCallLogPerm by viewModel.hasCallLogPermission.collectAsStateWithLifecycle()
     val hasPhonePerm by viewModel.hasPhoneStatePermission.collectAsStateWithLifecycle()
+    val isDefaultDialer by viewModel.isDefaultDialer.collectAsStateWithLifecycle()
+    val defaultDialerLauncher = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult(),
+    ) {
+        viewModel.refreshPermissionsAndDeviceData()
+    }
     val contactBackgrounds by viewModel.contactBackgrounds.collectAsStateWithLifecycle()
     val favorites by viewModel.favorites.collectAsStateWithLifecycle()
     val callRecords by viewModel.callRecords.collectAsStateWithLifecycle()
@@ -175,7 +182,9 @@ fun OneUiPhoneRoot(
     if (!settings.onboardingCompleted) {
         OnboardingScreen(
             hasContactsPermission = hasContactsPerm,
+            hasCallLogPermission = hasCallLogPerm,
             hasPhoneStatePermission = hasPhonePerm,
+            isDefaultDialer = isDefaultDialer,
             onPermissionsUpdated = { viewModel.refreshPermissionsAndDeviceData() },
             onComplete = { viewModel.completeOnboarding() },
         )
@@ -411,6 +420,13 @@ fun OneUiPhoneRoot(
                                 callRecordsCount = callRecords.size,
                                 customBackgroundsCount = contactBackgrounds.size,
                                 favoritesCount = favorites.size,
+                                isDefaultDialer = isDefaultDialer,
+                                onRequestDefaultDialer = {
+                                    val intent = com.example.telecom.DefaultDialerHelper.createRequestDefaultDialerIntent(context)
+                                    if (intent != null) {
+                                        runCatching { defaultDialerLauncher.launch(intent) }
+                                    }
+                                },
                                 onSetThemeMode = viewModel::setThemeMode,
                                 onSetLanguage = viewModel::setLanguage,
                                 onSetAnimationEnabled = viewModel::setAnimationEnabled,

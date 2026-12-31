@@ -4,7 +4,8 @@ import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.pm.PackageManager
-import android.os.Build
+import android.telecom.PhoneAccountHandle
+import android.telecom.TelecomManager
 import android.telephony.SubscriptionManager
 import androidx.core.content.ContextCompat
 import com.example.data.model.SimInfo
@@ -25,18 +26,23 @@ class SimManager(private val context: Context) {
                 ?: return emptyList()
             val list = subManager.activeSubscriptionInfoList.orEmpty()
             list.map { info ->
-                val carrier = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                    info.carrierName?.toString().orEmpty()
-                } else {
-                    info.carrierName?.toString().orEmpty()
-                }
                 SimInfo(
                     slotIndex = info.simSlotIndex,
                     displayName = info.displayName?.toString().orEmpty().ifBlank { "SIM ${info.simSlotIndex + 1}" },
-                    carrierName = carrier,
+                    carrierName = info.carrierName?.toString().orEmpty(),
                     subscriptionId = info.subscriptionId,
                 )
             }.sortedBy { it.slotIndex }
         }.getOrDefault(emptyList())
+    }
+
+    @SuppressLint("MissingPermission")
+    fun getPhoneAccountHandleForSlot(slotIndex: Int): PhoneAccountHandle? {
+        if (!hasPhoneStatePermission()) return null
+        return runCatching {
+            val tm = context.getSystemService(Context.TELECOM_SERVICE) as? TelecomManager ?: return null
+            val handles = tm.callCapablePhoneAccounts
+            handles.getOrNull(slotIndex)
+        }.getOrNull()
     }
 }

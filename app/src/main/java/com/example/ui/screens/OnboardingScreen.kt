@@ -26,10 +26,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.Call
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Contacts
 import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.Phone
+import androidx.compose.material.icons.rounded.PhoneInTalk
 import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material.icons.rounded.SimCard
 import androidx.compose.material3.Button
@@ -51,6 +53,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -60,6 +63,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.example.R
+import com.example.telecom.DefaultDialerHelper
 import com.example.ui.components.OneUiSectionCard
 import com.example.ui.components.OneUiSettingsRow
 import com.example.ui.theme.CallGreen
@@ -112,23 +116,34 @@ fun SplashOverlay() {
 @Composable
 fun OnboardingScreen(
     hasContactsPermission: Boolean,
+    hasCallLogPermission: Boolean,
     hasPhoneStatePermission: Boolean,
+    isDefaultDialer: Boolean,
     onPermissionsUpdated: () -> Unit,
     onComplete: () -> Unit,
 ) {
     val ext = LocalOneUiColors.current
+    val context = LocalContext.current
     var step by remember { mutableIntStateOf(0) }
 
     val contactsLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions(),
     ) { onPermissionsUpdated() }
 
+    val callLogLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions(),
+    ) { onPermissionsUpdated() }
+
     val phoneLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.RequestPermission(),
+        ActivityResultContracts.RequestMultiplePermissions(),
     ) { onPermissionsUpdated() }
 
     val notificationLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission(),
+    ) { onPermissionsUpdated() }
+
+    val defaultDialerLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.StartActivityForResult(),
     ) { onPermissionsUpdated() }
 
     Column(
@@ -177,7 +192,6 @@ fun OnboardingScreen(
 
         Spacer(Modifier.height(12.dp))
 
-        // Hero visual
         val previewPainter = if (LocalInspectionMode.current) {
             painterResource(R.drawable.img_onboarding_hero_1798670414270)
         } else {
@@ -186,7 +200,7 @@ fun OnboardingScreen(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(250.dp)
+                .height(240.dp)
                 .clip(RoundedCornerShape(32.dp)),
         ) {
             AsyncImage(
@@ -235,7 +249,7 @@ fun OnboardingScreen(
             }
         }
 
-        Spacer(Modifier.height(18.dp))
+        Spacer(Modifier.height(16.dp))
 
         AnimatedContent(targetState = step, label = "onboarding_desc") { current ->
             Text(
@@ -251,9 +265,8 @@ fun OnboardingScreen(
             )
         }
 
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(14.dp))
 
-        // Step indicator dots
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             repeat(3) { idx ->
                 Box(
@@ -266,21 +279,43 @@ fun OnboardingScreen(
             }
         }
 
-        Spacer(Modifier.height(22.dp))
+        Spacer(Modifier.height(18.dp))
 
-        // Compliance disclosure card
+        // Real Default Phone App Role Card
         OneUiSectionCard {
             OneUiSettingsRow(
-                icon = Icons.Rounded.Security,
-                title = stringResource(R.string.onboarding_dialer_card_title),
-                subtitle = stringResource(R.string.onboarding_dialer_card_desc),
+                icon = Icons.Rounded.PhoneInTalk,
+                title = stringResource(R.string.onboarding_real_dialer_title),
+                subtitle = stringResource(R.string.onboarding_real_dialer_desc),
                 iconTint = CallGreen,
+                trailing = {
+                    if (isDefaultDialer) {
+                        Icon(
+                            imageVector = Icons.Rounded.CheckCircle,
+                            contentDescription = stringResource(R.string.default_dialer_active),
+                            tint = CallGreen,
+                        )
+                    } else {
+                        Button(
+                            onClick = {
+                                val intent = DefaultDialerHelper.createRequestDefaultDialerIntent(context)
+                                if (intent != null) {
+                                    runCatching { defaultDialerLauncher.launch(intent) }
+                                }
+                            },
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier.testTag("set_default_dialer_button"),
+                        ) {
+                            Text(stringResource(R.string.default_dialer_set_button), maxLines = 1)
+                        }
+                    }
+                },
             )
         }
 
         Spacer(Modifier.height(14.dp))
 
-        // Permission setup card
+        // Permissions card
         OneUiSectionCard {
             Column {
                 OneUiSettingsRow(
@@ -290,11 +325,7 @@ fun OnboardingScreen(
                     showDivider = true,
                     trailing = {
                         if (hasContactsPermission) {
-                            Icon(
-                                imageVector = Icons.Rounded.CheckCircle,
-                                contentDescription = stringResource(R.string.permission_granted),
-                                tint = CallGreen,
-                            )
+                            Icon(Icons.Rounded.CheckCircle, contentDescription = null, tint = CallGreen)
                         } else {
                             OutlinedButton(
                                 onClick = {
@@ -305,7 +336,32 @@ fun OnboardingScreen(
                                         ),
                                     )
                                 },
-                                modifier = Modifier.testTag("grant_contacts_button"),
+                            ) {
+                                Text(stringResource(R.string.action_grant_permission), maxLines = 1)
+                            }
+                        }
+                    },
+                )
+                OneUiSettingsRow(
+                    icon = Icons.Rounded.Call,
+                    title = stringResource(R.string.permission_calllog_title),
+                    subtitle = stringResource(R.string.permission_calllog_desc),
+                    showDivider = true,
+                    trailing = {
+                        if (hasCallLogPermission) {
+                            Icon(Icons.Rounded.CheckCircle, contentDescription = null, tint = CallGreen)
+                        } else {
+                            OutlinedButton(
+                                onClick = {
+                                    callLogLauncher.launch(
+                                        arrayOf(
+                                            Manifest.permission.READ_CALL_LOG,
+                                            Manifest.permission.WRITE_CALL_LOG,
+                                            Manifest.permission.CALL_PHONE,
+                                            Manifest.permission.ANSWER_PHONE_CALLS,
+                                        ),
+                                    )
+                                },
                             ) {
                                 Text(stringResource(R.string.action_grant_permission), maxLines = 1)
                             }
@@ -319,17 +375,21 @@ fun OnboardingScreen(
                     showDivider = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU,
                     trailing = {
                         if (hasPhoneStatePermission) {
-                            Icon(
-                                imageVector = Icons.Rounded.CheckCircle,
-                                contentDescription = stringResource(R.string.permission_granted),
-                                tint = CallGreen,
-                            )
+                            Icon(Icons.Rounded.CheckCircle, contentDescription = null, tint = CallGreen)
                         } else {
                             OutlinedButton(
                                 onClick = {
-                                    phoneLauncher.launch(Manifest.permission.READ_PHONE_STATE)
+                                    val perms = buildList {
+                                        add(Manifest.permission.READ_PHONE_STATE)
+                                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                                            add(Manifest.permission.READ_PHONE_NUMBERS)
+                                        }
+                                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                                            add(Manifest.permission.BLUETOOTH_CONNECT)
+                                        }
+                                    }.toTypedArray()
+                                    phoneLauncher.launch(perms)
                                 },
-                                modifier = Modifier.testTag("grant_phone_state_button"),
                             ) {
                                 Text(stringResource(R.string.action_grant_permission), maxLines = 1)
                             }
@@ -346,7 +406,6 @@ fun OnboardingScreen(
                                 onClick = {
                                     notificationLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
                                 },
-                                modifier = Modifier.testTag("grant_notifications_button"),
                             ) {
                                 Text(stringResource(R.string.action_grant_permission), maxLines = 1)
                             }
@@ -356,15 +415,11 @@ fun OnboardingScreen(
             }
         }
 
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(22.dp))
 
         Button(
             onClick = {
-                if (step < 2) {
-                    step += 1
-                } else {
-                    onComplete()
-                }
+                if (step < 2) step += 1 else onComplete()
             },
             modifier = Modifier
                 .fillMaxWidth()
