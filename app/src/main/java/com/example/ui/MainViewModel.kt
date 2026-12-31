@@ -2,6 +2,7 @@ package com.example.ui
 
 import android.app.Application
 import android.content.Context
+import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -19,10 +20,12 @@ import com.example.data.model.DeviceContact
 import com.example.data.model.SimInfo
 import com.example.data.repository.PhoneRepository
 import com.example.telecom.DefaultDialerHelper
+import com.example.util.LocaleHelper
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -45,12 +48,15 @@ class MainViewModel(
 ) : AndroidViewModel(application) {
 
     val settings: StateFlow<GlobalSettingsEntity> = repository.settingsFlow
+        .catch { emit(GlobalSettingsEntity()) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), GlobalSettingsEntity())
 
     val contactBackgrounds: StateFlow<List<ContactBackgroundEntity>> = repository.contactBackgroundsFlow
+        .catch { emit(emptyList()) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
     val favorites: StateFlow<List<FavoriteContactEntity>> = repository.favoritesFlow
+        .catch { emit(emptyList()) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
     private val _systemCallRecords = MutableStateFlow<List<LocalCallRecordEntity>>(emptyList())
@@ -64,7 +70,9 @@ class MainViewModel(
         } else {
             localList
         }
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+    }
+        .catch { emit(emptyList()) }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
     private val _contacts = MutableStateFlow<List<DeviceContact>>(emptyList())
     val contacts: StateFlow<List<DeviceContact>> = _contacts.asStateFlow()
@@ -119,24 +127,29 @@ class MainViewModel(
 
     init {
         viewModelScope.launch {
-            repository.ensureInitialized()
-            refreshPermissionsAndDeviceData()
-            _isAppReady.value = true
+            try {
+                repository.ensureInitialized()
+                refreshPermissionsAndDeviceData()
+            } catch (t: Throwable) {
+                Log.e(TAG, "Initialization error handled gracefully", t)
+            } finally {
+                _isAppReady.value = true
+            }
         }
     }
 
     fun refreshPermissionsAndDeviceData() {
         val context = getApplication<Application>()
-        val canRead = repository.contactsRepository.hasReadPermission()
-        val canWrite = repository.contactsRepository.hasWritePermission()
-        val canCallLog = repository.callLogRepository?.hasReadPermission() == true
-        val canPhone = repository.simManager.hasPhoneStatePermission()
+        val canRead = runCatching { repository.contactsRepository.hasReadPermission() }.getOrDefault(false)
+        val canWrite = runCatching { repository.contactsRepository.hasWritePermission() }.getOrDefault(false)
+        val canCallLog = runCatching { repository.callLogRepository?.hasReadPermission() == true }.getOrDefault(false)
+        val canPhone = runCatching { repository.simManager.hasPhoneStatePermission() }.getOrDefault(false)
 
         _hasContactsPermission.value = canRead
         _hasWriteContactsPermission.value = canWrite
         _hasCallLogPermission.value = canCallLog
         _hasPhoneStatePermission.value = canPhone
-        _isDefaultDialer.value = DefaultDialerHelper.isDefaultDialer(context)
+        _isDefaultDialer.value = runCatching { DefaultDialerHelper.isDefaultDialer(context) }.getOrDefault(false)
 
         if (canRead) {
             reloadContacts()
@@ -148,20 +161,35 @@ class MainViewModel(
         } else {
             _systemCallRecords.value = emptyList()
         }
-        _activeSims.value = if (canPhone) repository.loadActiveSims() else emptyList()
+        _activeSims.value = if (canPhone) {
+            runCatching { repository.loadActiveSims() }.getOrDefault(emptyList())
+        } else {
+            emptyList()
+        }
     }
 
     fun reloadContacts() {
         viewModelScope.launch {
             _contactsLoading.value = true
-            _contacts.value = repository.contactsRepository.loadContacts()
-            _contactsLoading.value = false
+            try {
+                _contacts.value = repository.contactsRepository.loadContacts()
+            } catch (t: Throwable) {
+                Log.w(TAG, "Failed to load contacts", t)
+                _contacts.value = emptyList()
+            } finally {
+                _contactsLoading.value = false
+            }
         }
     }
 
     fun reloadSystemCallLog() {
         viewModelScope.launch {
-            _systemCallRecords.value = repository.callLogRepository?.loadSystemCallLog() ?: emptyList()
+            try {
+                _systemCallRecords.value = repository.callLogRepository?.loadSystemCallLog() ?: emptyList()
+            } catch (t: Throwable) {
+                Log.w(TAG, "Failed to load system call log", t)
+                _systemCallRecords.value = emptyList()
+            }
         }
     }
 
@@ -379,7 +407,9 @@ class MainViewModel(
     }
 
     fun setLanguage(lang: String) {
-        viewModelScope.launch { repository.updateSettings { it.copy(language = lang) } }
+        val normalized = LocaleHelper.normalize(lang)
+        LocaleHelper.saveLanguage(getApplication(), normalized)
+        viewModelScope.launch { repository.updateSettings { it.copy(language = normalized) } }
     }
 
     fun setAnimationEnabled(enabled: Boolean) {
@@ -444,5 +474,9 @@ class MainViewModel(
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
             return MainViewModel(application, repository) as T
         }
+    }
+
+    companion object {
+        private const val TAG = "MainViewModel"
     }
 }

@@ -2,7 +2,6 @@ package com.example.telecom
 
 import android.app.KeyguardManager
 import android.content.Context
-import android.content.res.Configuration
 import android.os.Build
 import android.os.Bundle
 import android.telecom.Call
@@ -83,6 +82,7 @@ import com.example.ui.components.ContactAvatar
 import com.example.ui.theme.CallGreen
 import com.example.ui.theme.CallRed
 import com.example.ui.theme.OneUiPhoneTheme
+import com.example.util.LocaleHelper
 import kotlinx.coroutines.delay
 import java.util.Locale
 
@@ -90,6 +90,15 @@ import java.util.Locale
  * Full-screen lock-screen capable native Android call UI driven by real [OneUiInCallService] state.
  */
 class CallActivity : ComponentActivity() {
+
+    override fun attachBaseContext(newBase: Context) {
+        val lang = LocaleHelper.getSavedLanguage(newBase)
+        super.attachBaseContext(newBase)
+        runCatching {
+            val config = LocaleHelper.createOverrideConfiguration(newBase, lang)
+            applyOverrideConfiguration(config)
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -102,15 +111,6 @@ class CallActivity : ComponentActivity() {
             val settings by app.container.repository.settingsFlow.collectAsStateWithLifecycle(
                 initialValue = com.example.data.db.GlobalSettingsEntity(),
             )
-            val baseContext = LocalContext.current
-            val localizedContext = remember(baseContext, settings.language) {
-                val locale = Locale.forLanguageTag(settings.language)
-                val config = Configuration(baseContext.resources.configuration)
-                config.setLocale(locale)
-                config.setLayoutDirection(locale)
-                baseContext.createConfigurationContext(config)
-            }
-
             val callState by OneUiCallManager.uiState.collectAsStateWithLifecycle()
 
             LaunchedEffect(callState) {
@@ -122,49 +122,47 @@ class CallActivity : ComponentActivity() {
                 }
             }
 
-            CompositionLocalProvider(LocalContext provides localizedContext) {
-                OneUiPhoneTheme(
-                    themeMode = "DARK",
-                    languageCode = settings.language,
-                ) {
-                    val state = callState
-                    if (state != null) {
-                        RealCallScreen(
-                            state = state,
-                            onAnswer = { OneUiCallManager.answer() },
-                            onReject = { OneUiCallManager.reject() },
-                            onDisconnect = { OneUiCallManager.disconnect() },
-                            onToggleMute = { OneUiCallManager.toggleMute() },
-                            onToggleSpeaker = {
-                                val target = if (state.audioRoute == CallAudioState.ROUTE_SPEAKER) {
+            OneUiPhoneTheme(
+                themeMode = "DARK",
+                languageCode = settings.language,
+            ) {
+                val state = callState
+                if (state != null) {
+                    RealCallScreen(
+                        state = state,
+                        onAnswer = { OneUiCallManager.answer() },
+                        onReject = { OneUiCallManager.reject() },
+                        onDisconnect = { OneUiCallManager.disconnect() },
+                        onToggleMute = { OneUiCallManager.toggleMute() },
+                        onToggleSpeaker = {
+                            val target = if (state.audioRoute == CallAudioState.ROUTE_SPEAKER) {
+                                CallAudioState.ROUTE_EARPIECE
+                            } else {
+                                CallAudioState.ROUTE_SPEAKER
+                            }
+                            OneUiCallManager.setAudioRoute(target)
+                        },
+                        onToggleBluetooth = {
+                            val hasBt = (state.supportedRouteMask and CallAudioState.ROUTE_BLUETOOTH) != 0
+                            if (hasBt) {
+                                val target = if (state.audioRoute == CallAudioState.ROUTE_BLUETOOTH) {
                                     CallAudioState.ROUTE_EARPIECE
                                 } else {
-                                    CallAudioState.ROUTE_SPEAKER
+                                    CallAudioState.ROUTE_BLUETOOTH
                                 }
                                 OneUiCallManager.setAudioRoute(target)
-                            },
-                            onToggleBluetooth = {
-                                val hasBt = (state.supportedRouteMask and CallAudioState.ROUTE_BLUETOOTH) != 0
-                                if (hasBt) {
-                                    val target = if (state.audioRoute == CallAudioState.ROUTE_BLUETOOTH) {
-                                        CallAudioState.ROUTE_EARPIECE
-                                    } else {
-                                        CallAudioState.ROUTE_BLUETOOTH
-                                    }
-                                    OneUiCallManager.setAudioRoute(target)
-                                }
-                            },
-                            onToggleHold = { OneUiCallManager.toggleHold() },
-                            onSwapCalls = { OneUiCallManager.swapCalls() },
-                            onDtmfPress = { digit ->
-                                OneUiCallManager.playDtmf(digit)
-                            },
-                            onDtmfRelease = { OneUiCallManager.stopDtmf() },
-                            onQuickMessage = {
-                                PhoneIntentHelper.launchSystemSms(this, state.phoneNumber)
-                            },
-                        )
-                    }
+                            }
+                        },
+                        onToggleHold = { OneUiCallManager.toggleHold() },
+                        onSwapCalls = { OneUiCallManager.swapCalls() },
+                        onDtmfPress = { digit ->
+                            OneUiCallManager.playDtmf(digit)
+                        },
+                        onDtmfRelease = { OneUiCallManager.stopDtmf() },
+                        onQuickMessage = {
+                            PhoneIntentHelper.launchSystemSms(this, state.phoneNumber)
+                        },
+                    )
                 }
             }
         }

@@ -1,14 +1,15 @@
 package com.example.data.db
 
 import android.content.Context
+import android.util.Log
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
-import androidx.sqlite.db.SupportSQLiteDatabase
 import com.example.data.model.CallerBackgroundCatalog
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 
 @Database(
     entities = [
@@ -29,8 +30,11 @@ abstract class PhoneDatabase : RoomDatabase() {
     abstract fun localCallRecordDao(): LocalCallRecordDao
 
     companion object {
+        private const val TAG = "PhoneDatabase"
+
         @Volatile
         private var INSTANCE: PhoneDatabase? = null
+        private val seedMutex = Mutex()
 
         fun getInstance(context: Context): PhoneDatabase {
             return INSTANCE ?: synchronized(this) {
@@ -44,33 +48,30 @@ abstract class PhoneDatabase : RoomDatabase() {
                 PhoneDatabase::class.java,
                 "oneui_phone.db",
             )
-                .addCallback(object : Callback() {
-                    override fun onCreate(db: SupportSQLiteDatabase) {
-                        super.onCreate(db)
-                        CoroutineScope(Dispatchers.IO).launch {
-                            INSTANCE?.let { instance ->
-                                seedDefaults(instance)
-                            }
-                        }
-                    }
-                })
+                .fallbackToDestructiveMigration(dropAllTables = true)
                 .build()
         }
 
-        suspend fun seedDefaults(database: PhoneDatabase) {
-            if (database.globalSettingsDao().getSettings() == null) {
-                database.globalSettingsDao().upsert(GlobalSettingsEntity())
+        suspend fun seedDefaults(database: PhoneDatabase) = withContext(Dispatchers.IO) {
+            seedMutex.withLock {
+                try {
+                    if (database.globalSettingsDao().getSettings() == null) {
+                        database.globalSettingsDao().upsert(GlobalSettingsEntity())
+                    }
+                    val assets = CallerBackgroundCatalog.all.map { theme ->
+                        BackgroundAssetEntity(
+                            backgroundId = theme.id,
+                            title = theme.id,
+                            previewAsset = "procedural://${theme.id}/thumb",
+                            mediaAsset = "procedural://${theme.id}/loop",
+                            type = "ANIMATED",
+                        )
+                    }
+                    database.backgroundAssetDao().upsertAll(assets)
+                } catch (t: Throwable) {
+                    Log.e(TAG, "Failed to seed database defaults safely", t)
+                }
             }
-            val assets = CallerBackgroundCatalog.all.map { theme ->
-                BackgroundAssetEntity(
-                    backgroundId = theme.id,
-                    title = theme.id,
-                    previewAsset = "procedural://${theme.id}/thumb",
-                    mediaAsset = "procedural://${theme.id}/loop",
-                    type = "ANIMATED",
-                )
-            }
-            database.backgroundAssetDao().upsertAll(assets)
         }
     }
 }

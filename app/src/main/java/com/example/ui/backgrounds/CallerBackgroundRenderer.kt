@@ -73,6 +73,7 @@ fun CallerBackgroundCanvas(
     }
 
     Canvas(modifier = modifier.fillMaxSize()) {
+        if (size.width <= 0f || size.height <= 0f) return@Canvas
         when (backgroundId) {
             "aurora_borealis" -> drawAuroraBorealis(phase)
             "deep_galaxy" -> drawDeepGalaxy(phase, particles)

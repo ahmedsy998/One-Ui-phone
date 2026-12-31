@@ -115,6 +115,7 @@ private val PrimaryTabs = listOf(
 fun OneUiPhoneRoot(
     viewModel: MainViewModel,
     initialTelNumber: String? = null,
+    onLanguageSelected: (String) -> Unit = viewModel::setLanguage,
 ) {
     val context = LocalContext.current
     val ext = LocalOneUiColors.current
@@ -155,11 +156,15 @@ fun OneUiPhoneRoot(
         }
     }
 
-    LaunchedEffect(initialTelNumber) {
-        if (!initialTelNumber.isNullOrBlank()) {
+    var handledInitialTel by remember(initialTelNumber) { mutableStateOf(false) }
+    LaunchedEffect(initialTelNumber, showSplash, settings.onboardingCompleted) {
+        if (!handledInitialTel && !showSplash && settings.onboardingCompleted && !initialTelNumber.isNullOrBlank()) {
+            handledInitialTel = true
             viewModel.setDialNumber(initialTelNumber)
-            navController.navigate(Routes.DIALPAD) {
-                launchSingleTop = true
+            runCatching {
+                navController.navigate(Routes.DIALPAD) {
+                    launchSingleTop = true
+                }
             }
         }
     }
@@ -428,7 +433,7 @@ fun OneUiPhoneRoot(
                                     }
                                 },
                                 onSetThemeMode = viewModel::setThemeMode,
-                                onSetLanguage = viewModel::setLanguage,
+                                onSetLanguage = onLanguageSelected,
                                 onSetAnimationEnabled = viewModel::setAnimationEnabled,
                                 onSetHapticsEnabled = viewModel::setHapticsEnabled,
                                 onSetDialpadHighlight = viewModel::setDialpadHighlightEnabled,
