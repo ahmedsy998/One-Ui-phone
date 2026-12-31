@@ -37,9 +37,9 @@ object LocaleHelper {
         val normalized = normalize(languageCode)
         val locale = Locale.forLanguageTag(normalized)
         Locale.setDefault(locale)
-        val config = Configuration(base.resources.configuration)
-        config.setLocale(locale)
-        config.setLayoutDirection(locale)
-        return config
+        return Configuration().apply {
+            setLocale(locale)
+            setLayoutDirection(locale)
+        }
     }
 }
